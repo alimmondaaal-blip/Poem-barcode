@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>আমার কবিতার বারকোড</title>
+  <script src="https://cdn.jsdelivr.net/npm/bwip-js@4/dist/bwip-js-min.js"></script>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; padding: 0 12px; }
+    textarea { width: 100%; height: 180px; font-size: 16px; padding: 8px; box-sizing: border-box; }
+    button { font-size: 18px; padding: 10px 20px; margin: 10px 0; }
+    canvas { max-width: 100%; border: 1px solid #ccc; }
+    #count { color: #666; }
+  </style>
+</head>
+<body>
+  <h2>আমার কবিতার বারকোড</h2>
+  <textarea id="poem" placeholder="এখানে কবিতা বা গল্প লিখুন">কানাবগির ছা</textarea>
+  <div id="count"></div>
+  <button onclick="makeCode()">বারকোড বানাও</button>
+  <br>
+  <canvas id="bc"></canvas>
+  <p id="msg"></p>
+
+  <script>
+    const poem = document.getElementById('poem');
+    const count = document.getElementById('count');
+    poem.addEventListener('input', () => {
+      count.textContent = 'অক্ষর: ' + poem.value.length;
+    });
+    count.textContent = 'অক্ষর: ' + poem.value.length;
+
+    function makeCode() {
+      const msg = document.getElementById('msg');
+      msg.textContent = '';
+      try {
+        bwipjs.toCanvas('bc', {
+          bcid: 'pdf417',
+          text: poem.value,
+          columns: 17,
+          scale: 3,
+          eclevel: 2,
+        });
+      } catch (e) {
+        msg.textContent = 'লেখা বেশি লম্বা হয়ে গেছে, ছোট করুন। ' + e;
+      }
+    }
+  </script>
+</body>
+</html>
